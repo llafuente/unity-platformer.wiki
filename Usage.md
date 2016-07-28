@@ -24,9 +24,15 @@ that you will find in the first line.
 
   Require [SpriterDotNet](https://github.com/loodakrawa/SpriterDotNet).Unity
 
-* `DefaultInput.cs` (UP_USE_CN_INPUT_MANAGER)
+* `DefaultInput.cs`
+
+  **UP_USE_CN_INPUT_MANAGER**
 
   Require [CnControls](https://www.assetstore.unity3d.com/en/#!/content/15233) from the UnityStore.
+
+  **UP_USE_WII_INPUT_MANAGER**
+
+  Require [Unity-Wiimote](https://github.com/Flafla2/Unity-Wiimote). This enable the usage of a single wiimote (no nunchuck atm)
 
 <a name="execution-order"></a>
 ### Execution Order
