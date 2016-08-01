@@ -1,21 +1,40 @@
 ## Character Setup
 
-### Body
+To create a character you have to configure at least its physics, input, movements.
 
-#### Physics body (BoxCollider2D: used for collisions)
+Recommended structure.
+* Character (Character, Enemy)
+  * Input (DefaultInput, AIInput...)
+  * Actions (Every CharacterAction*)
+  * Visual (Animator*)
+    * HitBoxes
+      * EnterAreas
+      * DealDamage
+      * RecieveDamage
 
-How much the real body extend, used to calculate collisions, raycast, etc.
+### Character Behaviour.
 
-#### Real body (HitBox: EnterAreas)
+* BoxCollider2D: The physical body. Used to calculate collisions, raycast origins, etc.
+* PlatformerCollider2D: How the Character collide with the world.
+* Character
+* CharacterHealth: Life/Damage handler.
+
+#### Hitboxes
+
+#### HitBox type: EnterAreas
 
 This is the body used to check where the character is in Ladders, Grabbables, Liquids...
 
-#### HitBox: Recieve damage / Deal Damage
+Should be smaller than EnterAreas HitBox, to make easy for the player to enter areas.
 
-Where Character recieve or deal damage. *NOTE*: Cannot overlap.
+#### HitBox type: Recieve damage / Deal Damage
+
+Where Character recieve or deal damage. *NOTE*: if they overlap don't forget to check `Do not deal damage to sef`.
 
 
-### Actions
+### Actions (Movements)
+
+An Action need a Character and Input, It's recommended to create all Actions in a child node.
 
 * GroundMovement
 
@@ -88,10 +107,14 @@ Where Character recieve or deal damage. *NOTE*: Cannot overlap.
 
 ### DefaultInput
 
-Keyboard and CnControls.
+Keyboard and CnControls and WiiMote
 
 ### AIInput
 
 Fake input used by AI to perform actions.
 This make very easy to code AI because you just need to think in key press/up,
 and configure the AI the same way you main character works.
+
+### TestInput*
+
+These inputs are for automated testing, not needed for your Game.
