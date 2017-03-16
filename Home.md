@@ -1,1 +1,0 @@
-see the menu for each article
